@@ -1,0 +1,370 @@
+.delta-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.delta-table th,
+.delta-table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+}
+
+.delta-up {
+  color: green;
+  font-weight: bold;
+}
+
+.delta-down {
+  color: red;
+  font-weight: bold;
+}
+
+.delta-neutral {
+  color: gray;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+  }
+  
+  .container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  
+  h1, h2 {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    width: 100%;
+  }
+  
+  .controls-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+  
+  
+  button {
+    margin: 5px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #0077cc;
+    color: white;
+    transition: background-color 0.3s;
+  }
+  
+  button:hover {
+    background-color: #005fa3;
+  }
+  
+  button:focus {
+    outline: 2px solid #005fa3;
+    outline-offset: 2px;
+  }
+  
+  .card-display {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .card {
+    position: relative;
+    width: 60px;
+    height: 90px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 18px;
+    transition: transform 0.2s;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    animation: fadeIn 0.4s ease-in-out;
+    will-change: transform, opacity;
+  }
+  
+  .card:hover {
+    transform: scale(1.1);
+  }
+  
+  .red {
+    color: red;
+  }
+  
+  .black {
+    color: black;
+  }
+  
+  .corner {
+    position: absolute;
+    font-size: 14px;
+  }
+  
+  .top-left {
+    top: 5px;
+    left: 5px;
+  }
+  
+  .bottom-right {
+    bottom: 5px;
+    right: 5px;
+    transform: rotate(180deg);
+  }
+  
+  .center-suit {
+    font-size: 24px;
+    margin-top: 10px;
+  }
+  
+  .number-display,
+  #topCards,
+  #topNumbers {
+    text-align: center;
+    font-size: 20px;
+    margin: 10px 0;
+  }
+  
+  .history ul {
+    list-style-type: none;
+    padding: 0;
+  }
+  
+  .history li {
+    background: #eee;
+    margin: 5px 0;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 18px;
+  }
+  
+  /* Fade-in animation for cards */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.8) rotate(-5deg);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+  
+  /* Pulse animation for number display */
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+      color: #0077cc;
+    }
+    50% {
+      transform: scale(1.2);
+      color: #ff6600;
+    }
+    100% {
+      transform: scale(1);
+      color: #0077cc;
+    }
+  }
+  
+  .number-display span {
+    display: inline-block;
+    animation: pulse 0.6s ease-in-out;
+  }
+  
+  @media (max-width: 600px) {
+    .container {
+      padding: 10px;
+    }
+  
+    .card-display {
+      justify-content: center;
+      gap: 8px;
+    }
+  
+    .card {
+      width: 80px;
+      height: 120px;
+      font-size: 20px;
+    }
+  
+    .corner {
+      position: absolute;
+      font-size: 16px;
+      font-family: 'Georgia', serif;
+    }
+    .top-left {
+      top: 6px;
+      left: 6px;
+    }
+    .bottom-right {
+      bottom: 6px;
+      right: 6px;
+      transform: rotate(180deg);
+    }
+    
+  
+    .center-suit {
+      font-size: 20px;
+    }
+  
+    button {
+      width: 100%;
+      margin: 8px 0;
+      font-size: 14px;
+    }
+  
+    .number-display,
+    .history li {
+      font-size: 16px;
+    }
+  
+    h1, h2 {
+      font-size: 20px;
+    }
+  }
+  
+  .red-suit {
+    color: #d00;
+  }
+  .black-suit {
+    color: #222;
+  }
+  
+  #suitOrderControl {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  #suitOrderControl h3 {
+    text-align: center;
+  }
+  #suitOrderList {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px 0;
+    display: flex;
+    gap: 12px;
+  }
+  #suitOrderList li {
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: #f8f8f8;
+    cursor: grab;
+    border: 1px solid #ddd;
+    user-select: none;
+    transition: box-shadow 0.2s;
+  }
+  #suitOrderList li.dragging {
+    opacity: 0.5;
+    box-shadow: 0 0 8px #0077cc;
+  }
+  #suitOrderList li.drag-over {
+    border-top: 2px solid #0077cc;
+  }
+  #saveSuitOrderButton {
+    margin-top: 8px;
+  }
+
+
+
+.card-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button:focus-visible,
+li:focus-visible {
+  outline: 2px solid #007BFF;
+  outline-offset: 2px;
+}
+
+.delta-table tr {
+  transition: background-color 0.3s ease;
+}
+@keyframes drawIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.8) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.card {
+  animation: drawIn 0.4s ease-out;
+}
+.card {
+  width: 80px;
+  height: 120px;
+  perspective: 1000px;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+.card-front {
+  background-color: white;
+  color: inherit;
+  flex-direction: column;
+}
+
+.card-back {
+  background: white;
+  background-image: url('icon-192.png');
+  background-size: 60%;
+  background-repeat: no-repeat;
+  background-position: center;
+  transform: rotateY(180deg);
+  border: 1px solid #ccc;
+}

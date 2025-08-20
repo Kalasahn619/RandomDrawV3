@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Luck: Card-Based Number Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Random Luck:</h1>
+    
+    <div id="suitOrderControl">
+      <h2>Custom Suit Order</h2>
+      <ul id="suitOrderList">
+        <li data-suit="♠" draggable="true">Spades ♠</li>
+        <li data-suit="♣" draggable="true">Clubs ♣</li>
+        <li data-suit="♥" draggable="true">Hearts ♥</li>
+        <li data-suit="♦" draggable="true">Diamonds ♦</li>
+      </ul>
+      <button id="saveSuitOrderButton">Save Suit Order</button>
+    </div>
+    <div class="container">    
+      <h2>Controls</h2>
+      <h1>Card-Based Number Generator</h1>
+        <div class="controls-wrapper">
+          <div class="controls">
+          <button id="drawButton">Draw Cards</button>
+          <button id="simulateButton">Run 500 Simulations</button>
+          <button id="resetButton">Reset</button>
+          </div>
+      </div>
+     
+      <div class="card-display" id="cardDisplay"></div>
+      <div class="number-display">Powerball: <span id="numberDisplay"></span></div>
+ 
+    </div>
+
+    <section>
+      <h2>Random Number</h2>
+      <div id="numberDisplay" class="number-display"></div>
+    </section>
+
+    <section>
+      <h2>Card Display</h2>
+      <div id="cardDisplay" class="card-container"></div>
+    </section>
+    
+    <section>
+      <h2>Simulation History</h2>
+      <ul id="historyLog"></ul>
+    </section>
+
+    <section id="codexDeltaViewer">
+      <h2>Codex Delta Viewer</h2>
+      <div id="deltaTable"></div>
+    </section>
+  </div>
+
+  <script src="script.js" defer></script>
+  
+</body>
+</html>
